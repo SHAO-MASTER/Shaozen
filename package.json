@@ -1,1 +1,19 @@
-
+{
+  "name": "SHAOZEN BOT",
+  "version": "1.0.0",
+  "description": "Powerful WhatsApp Bot by SHAO-MASTER",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "pair": "node pair.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.8",
+    "pino": "^9.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "dotenv": "^16.4.5",
+    "axios": "^1.7.2",
+    "express": "^4.19.2"
+  }
+}
