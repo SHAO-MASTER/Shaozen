@@ -28,23 +28,15 @@ async function startBot(){
   const sock = makeWASocket({ version, auth:state, logger:pino({level:'silent'}), browser:[BOT_NAME,'Chrome','1.0.0'] });
 
   // PAIRING CODE AUTOMATIC
-    if (!sock.authState.creds.registered) {
+      if (!sock.authState.creds.registered) {
     setTimeout(async () => {
-      for (let i = 1; i <= 3; i++) {
-        try {
-          console.log('Inaomba pairing code... jaribio ' + i);
-          const code = await sock.requestPairingCode(process.env.OWNER_NUMBER);
-          console.log('\n================================');
-          console.log('🔥 PAIRING CODE YAKO NI: ' + code);
-          console.log('================================\n');
-          break;
-        } catch (e) {
-          console.log('Imeshindwa:', e.message);
-          await new Promise(r => setTimeout(r, 5000));
-        }
-      }
-    }, 5000);
-    };
+      console.log('Namba inayopairiwa ni: ' + process.env.OWNER_NUMBER);
+      const code = await sock.requestPairingCode(process.env.OWNER_NUMBER);
+      console.log('\n================================');
+      console.log('🔥 PAIRING CODE YAKO NI: ' + code);
+      console.log('================================\n');
+    }, 3000);
+      };
   }
 
   sock.ev.on('creds.update', saveCreds);
