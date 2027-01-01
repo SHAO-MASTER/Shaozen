@@ -11,7 +11,7 @@ app.listen(process.env.PORT||3000);
 
 const PREFIX = process.env.PREFIX || '.';
 const BOT_NAME = process.env.BOT_NAME || 'SHAOZEN BOT';
-const OWNER = (process.env.OWNER_NUMBER||'').replace(/\D/g,'');
+const OWNER = (process.env.OWNER_NUMBER||'255611836774').replace(/\D/g,'');
 const startTime = Date.now();
 let publicMode = true;
 let autoReply = false;
@@ -25,7 +25,22 @@ const pick = a => a[Math.floor(Math.random()*a.length)];
 async function startBot(){
   const { state, saveCreds } = await useMultiFileAuthState('./session');
   const { version } = await fetchLatestBaileysVersion();
-  const sock = makeWASocket({ version, auth:state, logger:pino({level:'silent'}), printQRInTerminal:true, browser:[BOT_NAME,'Chrome','1.0.0'] });
+  const sock = makeWASocket({ version, auth:state, logger:pino({level:'silent'}), browser:[BOT_NAME,'Chrome','1.0.0'] });
+
+  // PAIRING CODE AUTOMATIC
+  if (!sock.authState.creds.registered) {
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode(process.env.OWNER_NUMBER);
+        console.log('\n================================');
+        console.log('🔥 PAIRING CODE YAKO NI: ' + code);
+        console.log('================================\n');
+        console.log('Nenda WhatsApp > Linked Devices > Link with phone number');
+      } catch (e) {
+        console.log('Error kupata code:', e.message);
+      }
+    }, 3000);
+  }
 
   sock.ev.on('creds.update', saveCreds);
   sock.ev.on('connection.update', ({connection,lastDisconnect})=>{
