@@ -1,4 +1,4 @@
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, downloadMediaMessage } = require('baileys');
+const sock = makeWASocket({ version, auth:state, logger:pino({level:'silent'}), browser: Browsers.ubuntu('Chrome') });
 const pino = require('pino');
 const express = require('express');
 const axios = require('axios');
