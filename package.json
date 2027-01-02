@@ -1,16 +1,1 @@
-{
-  "name": "shaozen",
-  "version": "1.0.0",
-  "description": "SHAOZEN WHATSAPP BOT",
-  "main": "index.js",
-  "type": "commonjs",
-  "scripts": {
-    "start": "node index.js"
-  },
-  "dependencies": {
-    "baileys": "^6.7.22",
-    "pino": "9.6.0",
-    "express": "4.21.2",
-    "axios": "1.7.9"
-  }
-}
+
